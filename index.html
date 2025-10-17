@@ -19,21 +19,24 @@
 				class="card form-card shadow-sm rounded-4 p-4 d-flex justify-content-start"
 			>
 				<h1 class="fw-bold text-left">Free Quick Quote</h1>
-				<!-- restored to initial state -->
+
 				<hr class="border border-dark border-opacity-50 my-1" />
 
 				<form
 					id="quoteForm"
-					class="row d-flex flex-row gap-1 justify-content-start my-2"
+					class="row d-flex flex-row gap-1 justify-content-start my-2 "
 				>
-					<div class="col-12 d-flex flex-row gap-1 justify-content-start">
-						<div class="form-label text-uppercase fw-bold small my-0">
+					<!-- ORIGIN label (full width) -->
+					<div
+						class="col-12 mt-2 "
+					>
+						<label class="form-label text-uppercase fw-bold small my-0">
 							Origin of Shipment
-						</div>
+						</label>
 					</div>
 
 					<!-- Origin chips -->
-					<div class="row g-1 border-success px-2">
+					<div class="row g-1 px-2 ">
 						<div class="col-12 col-md-6">
 							<button
 								type="button"
@@ -116,14 +119,14 @@
 					</div>
 
 					<!-- DESTINATION label (full width) -->
-					<div class="col-12 mt-2">
-						<label class="form-label text-uppercase fw-bold small my-0">
+					<div class="col-12 mt-2 ">
+						<label class="form-label text-uppercase fw-bold small m-0">
 							Destination
 						</label>
 					</div>
 
 					<!-- Destination chips -->
-					<div class="row g-1 px-2">
+					<div class="row g-1 px-2 ">
 						<div class="col-12 col-md-6 d-grid">
 							<button
 								type="button"
@@ -168,35 +171,35 @@
 								placeholder="Enter city or zip"
 							/>
 						</div>
+					</div>
 
-						<!-- Shipment Date label (full width) -->
-						<div class="col-12 mt-2">
-							<label class="form-label text-uppercase fw-bold small my-0">
-								Shipment Date
-							</label>
-						</div>
+					<!-- Shipment Date label (full width) -->
+					<div class="col-12 mt-2">
+						<label class="form-label text-uppercase fw-bold small m-0">
+							Shipment Date
+						</label>
+					</div>
 
-						<!-- Shipment Date -->
-						<div class="col-12 col-md-6 d-grid">
-							<input
-								type="date"
-								class="form-control rounded-3 py-2"
-								id="shipDate"
-								placeholder="MM/DD/YYYY"
-							/>
-						</div>
+					<!-- Shipment Date -->
+					<div class="col-12 d-grid">
+						<input
+							type="date"
+							class="form-control rounded-3 py-2 text-uppercase"
+							id="shipDate"
+							placeholder="MM/DD/YYYY"
+						/>
+					</div>
 
-						<!-- CTA button (full width) -->
-						<div class="col-12">
-							<button
-								id="nextBtn"
-								type="button"
-								class="btn btn-secondary btn-lg rounded-3 w-100"
-								disabled
-							>
-								Next
-							</button>
-						</div>
+					<!-- CTA button (full width) -->
+					<div class="col-12">
+						<button
+							id="nextBtn"
+							type="button"
+							class="btn btn-secondary btn-lg rounded-3 w-100"
+							disabled
+						>
+							Next
+						</button>
 					</div>
 
 					<p class="mt-4 text-muted small statusMsg">Start: no selections</p>
