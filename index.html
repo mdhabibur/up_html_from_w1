@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Free Quick Quote - Form</title>
+		<!-- Bootstrap 5 CDN -->
+		<link
+			href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="css/styles.css" />
+	</head>
+	<body class="bg-light container d-flex justify-content-center py-4">
+		<div
+			class="d-flex justify-content-center align-items-center col-12 col-md-6"
+		>
+			<div
+				class="card form-card shadow-sm rounded-4 p-4 d-flex justify-content-start"
+			>
+				<h1 class="fw-bold text-left">Free Quick Quote</h1>
+				<!-- restored to initial state -->
+				<hr class="border border-dark border-opacity-50 my-1" />
+
+				<form
+					id="quoteForm"
+					class="row d-flex flex-row gap-1 justify-content-start my-2"
+				>
+					<div class="col-12 d-flex flex-row gap-1 justify-content-start">
+						<div class="form-label text-uppercase fw-bold small my-0">
+							Origin of Shipment
+						</div>
+					</div>
+
+					<!-- Origin chips -->
+					<div class="row g-1 border-success px-2">
+						<div class="col-12 col-md-6">
+							<button
+								type="button"
+								class="btn btn-outline-primary form-pill py-2 origin-btn-continental-us w-100 rounded-3"
+								data-value="continental"
+							>
+								Continental US
+							</button>
+						</div>
+						<div class="col-12 col-md-6">
+							<button
+								type="button"
+								class="btn btn-outline-primary form-pill px-4 py-2 origin-btn-hawaii w-100 rounded-3"
+								data-value="hawaii"
+							>
+								Hawaii
+							</button>
+						</div>
+
+						<div class="col-12 col-md-6 d-none">
+							<button
+								type="button"
+								class="btn btn-outline-primary form-pill px-4 py-2 origin-btn-port-dropoff w-100 rounded-3"
+								data-value="continental"
+							>
+								Port Dropoff
+							</button>
+						</div>
+						<div class="col-12 col-md-6 d-none">
+							<button
+								type="button"
+								class="btn btn-outline-primary form-pill px-4 py-2 origin-btn-residential-pickup w-100 rounded-3"
+								data-value="hawaii"
+							>
+								Residential Pickup
+							</button>
+						</div>
+
+						<!-- Hawaii (visible when Hawaii selected) -->
+						<div
+							id="fromHawaiiIsland"
+							class="col-12 w-100 d-flex justify-content-start d-none"
+						>
+							<select
+								class="form-select rounded-3 w-100"
+								id="fromHawaiiIslandSelected"
+							>
+								<option value="" selected>Select Island</option>
+								<option>Honolulu</option>
+								<option>Hilo</option>
+								<option>Maui</option>
+							</select>
+						</div>
+
+						<!--(visible when Port Dropoff selected) -->
+						<div
+							id="fromPort"
+							class="col-12 w-100 d-flex justify-content-start d-none"
+						>
+							<select class="form-select rounded-3 w-100" id="fromPortSelected">
+								<option value="" selected>Select Port</option>
+								<option>Los Angeles</option>
+								<option>port 2</option>
+								<option>port 3</option>
+							</select>
+						</div>
+
+						<!--(visible when Residential Pickup selected) -->
+						<div
+							id="fromResidentialPickup"
+							class="col-12 w-100 d-flex justify-content-start d-none"
+						>
+							<input
+								type="text"
+								class="form-control rounded-3 w-100"
+								id="fromResidentialPickupAddress"
+								placeholder="Enter city or zip"
+							/>
+						</div>
+					</div>
+
+					<!-- DESTINATION label (full width) -->
+					<div class="col-12 mt-2">
+						<label class="form-label text-uppercase fw-bold small my-0">
+							Destination
+						</label>
+					</div>
+
+					<!-- Destination chips -->
+					<div class="row g-1 px-2">
+						<div class="col-12 col-md-6 d-grid">
+							<button
+								type="button"
+								class="btn btn-outline-primary form-pill px-4 py-2 dest-btn-port-dropoff rounded-3"
+								data-value="port"
+							>
+								Port Dropoff
+							</button>
+						</div>
+						<div class="col-12 col-md-6 d-grid">
+							<button
+								type="button"
+								class="btn btn-outline-primary form-pill px-4 py-2 dest-btn-residential-pickup rounded-3"
+								data-value="residential"
+							>
+								Residential Pickup
+							</button>
+						</div>
+
+						<!--(visible when Port Dropoff selected) -->
+						<div
+							id="toPort"
+							class="col-12 w-100 d-flex justify-content-start d-none"
+						>
+							<select class="form-select rounded-3 w-100" id="toPortSelected">
+								<option value="" selected>Select Port</option>
+								<option>Los Angeles</option>
+								<option>port 2</option>
+								<option>port 3</option>
+							</select>
+						</div>
+
+						<!--(visible when Residential Pickup selected) -->
+						<div
+							id="toResidentialPickup"
+							class="col-12 w-100 d-flex justify-content-start d-none"
+						>
+							<input
+								type="text"
+								class="form-control rounded-3 w-100"
+								id="toResidentialPickupAddress"
+								placeholder="Enter city or zip"
+							/>
+						</div>
+
+						<!-- Shipment Date label (full width) -->
+						<div class="col-12 mt-2">
+							<label class="form-label text-uppercase fw-bold small my-0">
+								Shipment Date
+							</label>
+						</div>
+
+						<!-- Shipment Date -->
+						<div class="col-12 col-md-6 d-grid">
+							<input
+								type="date"
+								class="form-control rounded-3 py-2"
+								id="shipDate"
+								placeholder="MM/DD/YYYY"
+							/>
+						</div>
+
+						<!-- CTA button (full width) -->
+						<div class="col-12">
+							<button
+								id="nextBtn"
+								type="button"
+								class="btn btn-secondary btn-lg rounded-3 w-100"
+								disabled
+							>
+								Next
+							</button>
+						</div>
+					</div>
+
+					<p class="mt-4 text-muted small statusMsg">Start: no selections</p>
+				</form>
+			</div>
+		</div>
+
+		<!-- Inline script: minimal interactions (no external script.js) -->
+		<script>
+			// JavaScript code to handle button clicks and show/hide fields
+			document.addEventListener("DOMContentLoaded", function () {
+				const originButtons = document.querySelectorAll(
+					".origin-btn-continental-us, .origin-btn-hawaii, .origin-btn-port-dropoff, .origin-btn-residential-pickup"
+				);
+				const destButtons = document.querySelectorAll(
+					".dest-btn-port-dropoff, .dest-btn-residential-pickup"
+				);
+
+				// Wrappers of the hidden origin sub-options (Port Dropoff / Residential Pickup)
+				const originPortWrap = document.querySelector(
+					".origin-btn-port-dropoff"
+				)?.parentElement;
+				const originResidentialWrap = document.querySelector(
+					".origin-btn-residential-pickup"
+				)?.parentElement;
+
+				// Explicit references to origin buttons
+				const btnOriginContinental = document.querySelector(
+					".origin-btn-continental-us"
+				);
+				const btnOriginHawaii = document.querySelector(".origin-btn-hawaii");
+				const btnOriginPort = document.querySelector(
+					".origin-btn-port-dropoff"
+				);
+				const btnOriginResidential = document.querySelector(
+					".origin-btn-residential-pickup"
+				);
+
+				// Inputs/selects used for completion checks
+				const fromHawaiiIslandSelected = document.getElementById(
+					"fromHawaiiIslandSelected"
+				);
+				const fromPortSelected = document.getElementById("fromPortSelected");
+				const fromResidentialPickupAddress = document.getElementById(
+					"fromResidentialPickupAddress"
+				);
+				const toPortSelected = document.getElementById("toPortSelected");
+				const toResidentialPickupAddress = document.getElementById(
+					"toResidentialPickupAddress"
+				);
+				const shipDate = document.getElementById("shipDate");
+				const nextBtn = document.getElementById("nextBtn");
+				// Find or assign the status message <p> element
+				let statusMsg = document.getElementById("statusMsg");
+				if (!statusMsg) {
+					statusMsg = document.querySelector("form p.text-muted");
+					if (statusMsg && !statusMsg.id) statusMsg.id = "statusMsg";
+				}
+
+				function isNonEmpty(el) {
+					return !!el && el.value && el.value.trim() !== "";
+				}
+
+				function setStatus(msg) {
+					if (statusMsg) statusMsg.textContent = msg;
+				}
+
+				function updateNext() {
+					// Determine selected origin and destination buttons (allow Continental + sub-option)
+					const originHawaii =
+						btnOriginHawaii?.classList.contains("btn-yellow");
+					const originContinental =
+						btnOriginContinental?.classList.contains("btn-yellow");
+					const originPort = btnOriginPort?.classList.contains("btn-yellow");
+					const originResidential =
+						btnOriginResidential?.classList.contains("btn-yellow");
+					const selectedDest = document.querySelector(
+						".dest-btn-port-dropoff.btn-yellow, .dest-btn-residential-pickup.btn-yellow"
+					);
+
+					let originComplete = false;
+					if (originHawaii) {
+						originComplete = isNonEmpty(fromHawaiiIslandSelected);
+					} else if (originContinental) {
+						if (originPort) {
+							originComplete = isNonEmpty(fromPortSelected);
+						} else if (originResidential) {
+							originComplete = isNonEmpty(fromResidentialPickupAddress);
+						} else {
+							originComplete = false; // sub-option required
+						}
+					}
+
+					let destComplete = false;
+					if (selectedDest) {
+						if (selectedDest.classList.contains("dest-btn-port-dropoff")) {
+							destComplete = isNonEmpty(toPortSelected);
+						} else if (
+							selectedDest.classList.contains("dest-btn-residential-pickup")
+						) {
+							destComplete = isNonEmpty(toResidentialPickupAddress);
+						}
+					}
+
+					const dateComplete = isNonEmpty(shipDate);
+					const allDone = originComplete && destComplete && dateComplete;
+					nextBtn.disabled = !allDone;
+					// Toggle button color based on readiness
+					nextBtn.classList.toggle("btn-primary", allDone);
+					nextBtn.classList.toggle("btn-secondary", !allDone);
+					if (allDone) setStatus("Ready — all required fields selected");
+				}
+
+				// Helpers to manage origin flows
+				function hideAllOriginInputs() {
+					document.getElementById("fromHawaiiIsland").classList.add("d-none");
+					document.getElementById("fromPort").classList.add("d-none");
+					document
+						.getElementById("fromResidentialPickup")
+						.classList.add("d-none");
+				}
+
+				function selectHawaii() {
+					btnOriginHawaii?.classList.add("btn-yellow");
+					btnOriginContinental?.classList.remove("btn-yellow");
+					btnOriginPort?.classList.remove("btn-yellow");
+					btnOriginResidential?.classList.remove("btn-yellow");
+					originPortWrap?.classList.add("d-none");
+					originResidentialWrap?.classList.add("d-none");
+					hideAllOriginInputs();
+					document
+						.getElementById("fromHawaiiIsland")
+						.classList.remove("d-none");
+					updateNext();
+				}
+
+				function selectContinental() {
+					btnOriginContinental?.classList.add("btn-yellow");
+					btnOriginHawaii?.classList.remove("btn-yellow");
+					originPortWrap?.classList.remove("d-none");
+					originResidentialWrap?.classList.remove("d-none");
+					hideAllOriginInputs();
+					updateNext();
+				}
+
+				function selectOriginSub(which) {
+					// Continental remains selected
+					btnOriginContinental?.classList.add("btn-yellow");
+					btnOriginHawaii?.classList.remove("btn-yellow");
+					originPortWrap?.classList.remove("d-none");
+					originResidentialWrap?.classList.remove("d-none");
+					hideAllOriginInputs();
+					if (which === "port") {
+						btnOriginPort?.classList.add("btn-yellow");
+						btnOriginResidential?.classList.remove("btn-yellow");
+						document.getElementById("fromPort").classList.remove("d-none");
+					} else {
+						btnOriginResidential?.classList.add("btn-yellow");
+						btnOriginPort?.classList.remove("btn-yellow");
+						document
+							.getElementById("fromResidentialPickup")
+							.classList.remove("d-none");
+					}
+					updateNext();
+				}
+
+				btnOriginHawaii?.addEventListener("click", selectHawaii);
+				btnOriginContinental?.addEventListener("click", selectContinental);
+				btnOriginPort?.addEventListener("click", () => selectOriginSub("port"));
+				btnOriginResidential?.addEventListener("click", () =>
+					selectOriginSub("res")
+				);
+
+				destButtons.forEach((button) => {
+					button.addEventListener("click", function () {
+						// Reset all destination buttons
+						destButtons.forEach((btn) => btn.classList.remove("btn-yellow"));
+						// Highlight selected button
+						this.classList.add("btn-yellow");
+
+						// Show/hide fields based on selection
+						document.getElementById("toPort").classList.add("d-none");
+						document
+							.getElementById("toResidentialPickup")
+							.classList.add("d-none");
+
+						if (this.classList.contains("dest-btn-port-dropoff")) {
+							document.getElementById("toPort").classList.remove("d-none");
+							setStatus("Destination: Port Dropoff");
+						} else if (this.classList.contains("dest-btn-residential-pickup")) {
+							document
+								.getElementById("toResidentialPickup")
+								.classList.remove("d-none");
+							setStatus("Destination: Residential Pickup");
+						}
+						updateNext();
+					});
+				});
+
+				// input/change listeners to re-evaluate completion and update status
+				[fromHawaiiIslandSelected, fromPortSelected, toPortSelected]
+					.filter(Boolean)
+					.forEach((el) =>
+						el.addEventListener("change", (e) => {
+							const t = e.target;
+							if (t === fromHawaiiIslandSelected)
+								setStatus(`Origin Island: ${t.value}`);
+							if (t === fromPortSelected) setStatus(`Origin Port: ${t.value}`);
+							if (t === toPortSelected)
+								setStatus(`Destination Port: ${t.value}`);
+							updateNext();
+						})
+					);
+				[fromResidentialPickupAddress, toResidentialPickupAddress]
+					.filter(Boolean)
+					.forEach((el) =>
+						el.addEventListener("input", (e) => {
+							const t = e.target;
+							if (t === fromResidentialPickupAddress)
+								setStatus(`Origin Address: ${t.value}`);
+							if (t === toResidentialPickupAddress)
+								setStatus(`Destination Address: ${t.value}`);
+							updateNext();
+						})
+					);
+				if (shipDate)
+					shipDate.addEventListener("change", () => {
+						try {
+							const d = new Date(shipDate.value);
+							const human = isNaN(d) ? shipDate.value : d.toLocaleDateString();
+							setStatus(`Shipment Date: ${human}`);
+						} catch (e) {
+							setStatus(`Shipment Date: ${shipDate.value}`);
+						}
+						updateNext();
+					});
+
+				// also reflect clicks on origin group to status
+				document.addEventListener("click", (e) => {
+					const btn = e.target.closest("button");
+					if (!btn) return;
+					if (btn.matches(".origin-btn-continental-us"))
+						setStatus(
+							"Origin: Continental US selected — choose Port Dropoff or Residential Pickup"
+						);
+					if (btn.matches(".origin-btn-hawaii"))
+						setStatus("Origin: Hawaii selected — choose island");
+					if (btn.matches(".origin-btn-port-dropoff"))
+						setStatus("Origin: Continental US → Port Dropoff");
+					if (btn.matches(".origin-btn-residential-pickup"))
+						setStatus("Origin: Continental US → Residential Pickup");
+				});
+
+				// initialize button state on load
+				updateNext();
+			});
+		</script>
+	</body>
+</html>

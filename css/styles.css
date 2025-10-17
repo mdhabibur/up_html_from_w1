@@ -1,0 +1,35 @@
+:root {
+	--brand: #123a67; /* deep blue */
+	--accent: #ffd966; /* warm yellow */
+}
+
+body {
+	font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial;
+}
+
+
+.form-pill {
+	border-radius: 12px;
+	border-width: 2px;
+}
+
+.btn-yellow {
+	background: var(--accent);
+	border-color: var(--brand);
+	color: #123a67 !important;
+}
+
+.form-select,
+.form-control {
+	border-color: var(--brand);
+	border-width: 2px;
+}
+
+.btn-outline-primary {
+	color: var(--brand);
+	border-color: var(--brand);
+}
+
+.form-card {
+	box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
